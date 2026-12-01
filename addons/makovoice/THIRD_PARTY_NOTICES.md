@@ -1,6 +1,6 @@
 # Third-party notices
 
-Godotopus binaries include the following third-party software. Their license
+MakoVoice binaries include the following third-party software. Their license
 texts are reproduced below, as their licenses require when redistributing them.
 
 | Component | Used for | License |

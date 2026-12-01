@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Tests for the GodotOpusResampler binding.
+## Tests for the MakoVoiceResampler binding.
 
 
 func _tone(rate: int, channels: int, frames: int) -> PackedFloat32Array:
@@ -14,7 +14,7 @@ func _tone(rate: int, channels: int, frames: int) -> PackedFloat32Array:
 func test_output_length_follows_the_ratio(
 	from: int, to: int, channels: int, test_parameters := [[48000, 16000, 1], [44100, 48000, 2]]
 ) -> void:
-	var resampler := GodotOpusResampler.new()
+	var resampler := MakoVoiceResampler.new()
 	resampler.initialize(from, to, channels)
 	var total := 0
 	for chunk in 10:
@@ -24,13 +24,13 @@ func test_output_length_follows_the_ratio(
 
 
 func test_input_must_be_whole_frames() -> void:
-	var resampler := GodotOpusResampler.new()
+	var resampler := MakoVoiceResampler.new()
 	resampler.initialize(48000, 16000, 2)
 	assert_int(resampler.resample(PackedFloat32Array([0.0, 0.0, 0.0])).size()).is_equal(0)
 
 
 func test_destroy_releases_the_resampler() -> void:
-	var resampler := GodotOpusResampler.new()
+	var resampler := MakoVoiceResampler.new()
 	resampler.initialize(48000, 16000, 1)
 	assert_int(resampler.get_channels()).is_equal(1)
 	resampler.destroy()

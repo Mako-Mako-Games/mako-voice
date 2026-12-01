@@ -4,7 +4,7 @@
 
 #include <initializer_list>
 
-using namespace godotopus;
+using namespace makovoice;
 
 TEST_CASE("sample rates") {
 	for (int rate : { 8000, 12000, 16000, 24000, 48000 }) {

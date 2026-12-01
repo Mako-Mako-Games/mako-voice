@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cstdlib>
 
-namespace godotopus {
+namespace makovoice {
 
 namespace {
 
@@ -190,4 +190,4 @@ bool CapturePipeline::supports_dred() const {
 	return probe.init(48000, 1) == OPUS_OK && probe.supports_dred();
 }
 
-} // namespace godotopus
+} // namespace makovoice

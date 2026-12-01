@@ -8,7 +8,7 @@ const TONE_HZ := 440.0
 
 
 func _tone_packets(count: int, rate := 48000) -> Array[PackedByteArray]:
-	var encoder := GodotOpusEncoder.new()
+	var encoder := MakoVoiceEncoder.new()
 	encoder.initialize(rate, 1, 20)
 	# A steady tone isn't speech; keep Opus from switching to DTX on it.
 	encoder.set_dtx(false)

@@ -5,7 +5,7 @@
 
 #include <speex/speex_resampler.h>
 
-namespace godotopus {
+namespace makovoice {
 
 // Streaming sample-rate converter (SpeexDSP) for interleaved float PCM.
 // Methods returning int give RESAMPLER_ERR_SUCCESS (0) or a SpeexDSP error
@@ -45,4 +45,4 @@ private:
 	int channels = 0;
 };
 
-} // namespace godotopus
+} // namespace makovoice

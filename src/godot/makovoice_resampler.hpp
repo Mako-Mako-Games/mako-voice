@@ -10,10 +10,10 @@
 namespace godot {
 
 // Streaming sample-rate converter for interleaved float PCM.
-class GodotOpusResampler : public RefCounted {
-	GDCLASS(GodotOpusResampler, RefCounted)
+class MakoVoiceResampler : public RefCounted {
+	GDCLASS(MakoVoiceResampler, RefCounted)
 
-	godotopus::Resampler resampler;
+	makovoice::Resampler resampler;
 	std::vector<float> output;
 
 protected:

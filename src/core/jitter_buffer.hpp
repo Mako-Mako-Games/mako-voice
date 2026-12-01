@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace godotopus {
+namespace makovoice {
 
 // Reorders incoming packets by sequence number and decides, one frame at a
 // time, what the receiver should play next. It doesn't decode anything: the
@@ -136,4 +136,4 @@ private:
 	int late_streak = 0;
 };
 
-} // namespace godotopus
+} // namespace makovoice

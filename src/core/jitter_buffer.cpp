@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace godotopus {
+namespace makovoice {
 
 JitterBuffer::JitterBuffer() {
 	set_settings(Settings());
@@ -220,4 +220,4 @@ void JitterBuffer::pop(Event &r_event, int p_idle_samples) {
 	stats.frames_concealed++;
 }
 
-} // namespace godotopus
+} // namespace makovoice

@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace godotopus {
+namespace makovoice {
 
 namespace {
 // Upper bound on the frames rendered per pass of mix(), so one event's
@@ -215,4 +215,4 @@ VoiceSource::Stats VoiceSource::get_stats() const {
 	return result;
 }
 
-} // namespace godotopus
+} // namespace makovoice

@@ -10,7 +10,7 @@ using namespace godot;
 
 namespace {
 
-constexpr int SAMPLES_PER_MS = godotopus::DECODE_SAMPLE_RATE / 1000;
+constexpr int SAMPLES_PER_MS = makovoice::DECODE_SAMPLE_RATE / 1000;
 
 static_assert(sizeof(AudioFrame) == 2 * sizeof(float), "AudioFrame must be an interleaved stereo pair");
 
@@ -75,7 +75,7 @@ void VoiceStream::reset() {
 }
 
 Dictionary VoiceStream::get_stats() const {
-	const godotopus::VoiceSource::Stats stats = source.get_stats();
+	const makovoice::VoiceSource::Stats stats = source.get_stats();
 	Dictionary result;
 	result["packets_received"] = static_cast<int64_t>(stats.jitter.packets_received);
 	result["packets_played"] = static_cast<int64_t>(stats.jitter.packets_played);
@@ -224,5 +224,5 @@ int32_t VoiceStreamPlayback::_mix_resampled(AudioFrame *p_dst_buffer, int32_t p_
 }
 
 float VoiceStreamPlayback::_get_stream_sampling_rate() const {
-	return static_cast<float>(godotopus::DECODE_SAMPLE_RATE);
+	return static_cast<float>(makovoice::DECODE_SAMPLE_RATE);
 }

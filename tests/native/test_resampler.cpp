@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace godotopus;
+using namespace makovoice;
 
 namespace {
 

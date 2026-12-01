@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace godotopus {
+namespace makovoice {
 
 int inspect_packet(const uint8_t *p_data, size_t p_size, int p_sample_rate, PacketInfo &r_info) {
 	r_info = PacketInfo();
@@ -211,4 +211,4 @@ int Decoder::reset() {
 	return decoder ? opus_decoder_ctl(decoder, OPUS_RESET_STATE) : OPUS_INVALID_STATE;
 }
 
-} // namespace godotopus
+} // namespace makovoice

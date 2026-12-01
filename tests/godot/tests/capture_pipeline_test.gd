@@ -25,7 +25,7 @@ func test_tone_becomes_one_packet_per_frame() -> void:
 	)
 	assert_int(packets.size()).is_equal(50)
 
-	var decoder := GodotOpusDecoder.new()
+	var decoder := MakoVoiceDecoder.new()
 	decoder.initialize(48000, 1)
 	for packet in packets:
 		assert_int(decoder.decode(packet).size()).is_equal(960)

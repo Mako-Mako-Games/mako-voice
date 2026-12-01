@@ -19,9 +19,9 @@ namespace godot {
 class VoiceCapturePipeline : public RefCounted {
 	GDCLASS(VoiceCapturePipeline, RefCounted)
 
-	godotopus::CapturePipeline pipeline;
-	godotopus::CapturePipeline::Settings settings;
-	std::vector<godotopus::CapturePipeline::Packet> packets;
+	makovoice::CapturePipeline pipeline;
+	makovoice::CapturePipeline::Settings settings;
+	std::vector<makovoice::CapturePipeline::Packet> packets;
 	std::vector<float> scratch; // only when Vector2 isn't single precision
 
 	void apply_settings();

@@ -27,7 +27,7 @@ const DEMOS := [
 
 
 func _ready() -> void:
-	var body := DemoUI.page(self, "Godotopus", "Opus voice chat for Godot. Use headphones.", false)
+	var body := DemoUI.page(self, "MakoVoice", "Opus voice chat for Godot. Use headphones.", false)
 	var cards := HBoxContainer.new()
 	cards.add_theme_constant_override("separation", 16)
 	body.add_child(cards)

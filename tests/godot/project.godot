@@ -1,11 +1,11 @@
-; Test project for Godotopus. `scons install` copies the built addon into
-; addons/godotopus here.
+; Test project for MakoVoice. `scons install` copies the built addon into
+; addons/makovoice here.
 
 config_version=5
 
 [application]
 
-config/name="Godotopus Tests"
+config/name="MakoVoice Tests"
 config/features=PackedStringArray("4.7")
 
 [audio]

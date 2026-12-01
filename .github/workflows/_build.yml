@@ -19,7 +19,7 @@ on:
 env:
   # Lowest supported Godot version; the Godot tests run against it.
   GODOT_VERSION: 4.7-stable
-  GODOTOPUS_DNN_CACHE: build/cache/opus_dnn
+  MAKOVOICE_DNN_CACHE: build/cache/opus_dnn
 
 jobs:
   fetch-dnn-weights:
@@ -42,7 +42,7 @@ jobs:
         id: cache
         uses: actions/cache@v6
         with:
-          path: ${{ env.GODOTOPUS_DNN_CACHE }}
+          path: ${{ env.MAKOVOICE_DNN_CACHE }}
           key: ${{ steps.key.outputs.key }}
           enableCrossOsArchive: true
 
@@ -51,8 +51,8 @@ jobs:
         run: |
           set -euo pipefail
           model_hash=$(grep -oP 'download_model\.sh\s+"\K[0-9a-f]+' third-party/opus/autogen.sh)
-          mkdir -p "$GODOTOPUS_DNN_CACHE"
-          archive="$GODOTOPUS_DNN_CACHE/opus_data-${model_hash}.tar.gz"
+          mkdir -p "$MAKOVOICE_DNN_CACHE"
+          archive="$MAKOVOICE_DNN_CACHE/opus_data-${model_hash}.tar.gz"
           curl -fL --retry 3 -o "$archive" "https://media.xiph.org/opus/models/opus_data-${model_hash}.tar.gz"
           echo "${model_hash}  ${archive}" | sha256sum -c --strict -
 
@@ -63,7 +63,7 @@ jobs:
       fail-fast: false
       matrix:
         # To add a platform: one entry per flavor here and in godot-tests,
-        # plus one [libraries] line in addons/godotopus/godotopus.gdextension.
+        # plus one [libraries] line in addons/makovoice/makovoice.gdextension.
         include:
           - { os: windows-latest, platform: windows, dnn: "no" }
           - { os: windows-latest, platform: windows, dnn: "yes" }
@@ -98,7 +98,7 @@ jobs:
         if: matrix.dnn == 'yes'
         uses: actions/cache/restore@v6
         with:
-          path: ${{ env.GODOTOPUS_DNN_CACHE }}
+          path: ${{ env.MAKOVOICE_DNN_CACHE }}
           key: ${{ needs.fetch-dnn-weights.outputs.cache-key }}
           enableCrossOsArchive: true
           fail-on-cache-miss: true
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: bin-${{ matrix.platform }}-dnn-${{ matrix.dnn }}
-          path: addons/godotopus/bin
+          path: addons/makovoice/bin
           if-no-files-found: error
 
   # Native tests again under AddressSanitizer + UBSan and under
@@ -149,7 +149,7 @@ jobs:
         if: matrix.dnn == 'yes'
         uses: actions/cache/restore@v6
         with:
-          path: ${{ env.GODOTOPUS_DNN_CACHE }}
+          path: ${{ env.MAKOVOICE_DNN_CACHE }}
           key: ${{ needs.fetch-dnn-weights.outputs.cache-key }}
           enableCrossOsArchive: true
           fail-on-cache-miss: true
@@ -189,7 +189,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: bin-${{ matrix.platform }}-dnn-${{ matrix.dnn }}
-          path: addons/godotopus/bin
+          path: addons/makovoice/bin
 
       - name: Download Godot
         shell: bash
@@ -206,7 +206,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p tests/godot/addons
-          cp -r addons/godotopus tests/godot/addons/
+          cp -r addons/makovoice tests/godot/addons/
           python tools/fetch_gdunit4.py
 
       - name: Run Godot tests

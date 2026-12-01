@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 #
-# Builds the Godotopus GDExtension into addons/godotopus/bin/.
+# Builds the MakoVoice GDExtension into addons/makovoice/bin/.
 #
 #   scons                      light build (no DNN features)
 #   scons dnn=yes              heavy build: DRED, deep PLC, OSCE/BWE
@@ -35,7 +35,7 @@ def _flag(name):
 
 dnn_enabled = _flag("dnn")
 
-addon_dir = "addons/godotopus"
+addon_dir = "addons/makovoice"
 gen_dir = "build/gen"
 
 opus_objs, opus_includes = opus.build(env, gen_dir, dnn_enabled)
@@ -55,7 +55,7 @@ plugin_objs = [env.SharedObject(f) for f in plugin_sources]
 env.Depends(plugin_objs, [speex_config, version_header])
 
 library = env.SharedLibrary(
-    os.path.join(addon_dir, "bin", "libgodotopus{}{}".format(env["suffix"], env["SHLIBSUFFIX"])),
+    os.path.join(addon_dir, "bin", "libmakovoice{}{}".format(env["suffix"], env["SHLIBSUFFIX"])),
     source=plugin_objs + opus_objs + speex_objs,
 )
 
