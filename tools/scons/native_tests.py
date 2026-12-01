@@ -24,7 +24,7 @@ def _run(target, source, env):
     import subprocess
 
     exe = source[0].abspath
-    print("godotopus: running %s" % exe)
+    print("makovoice: running %s" % exe)
     return subprocess.call([exe])
 
 
@@ -51,7 +51,7 @@ def build(env, core_sources, dependency_objects, include_dirs, sanitize):
         flags = SANITIZERS[sanitize] + ["-fno-omit-frame-pointer"]
         test_env.Append(CCFLAGS=flags, LINKFLAGS=flags)
         # Timing checks are meaningless under instrumentation.
-        test_env.Append(CPPDEFINES=["GODOTOPUS_SANITIZED"])
+        test_env.Append(CPPDEFINES=["MAKOVOICE_SANITIZED"])
         # Static runtimes (MinGW) don't mix with the sanitizer runtimes.
         test_env["LINKFLAGS"] = [f for f in test_env["LINKFLAGS"] if not str(f).startswith("-static")]
 
@@ -61,7 +61,7 @@ def build(env, core_sources, dependency_objects, include_dirs, sanitize):
         objects.append(test_env.Object(os.path.join(OUT_DIR, variant, name), source))
 
     program = test_env.Program(
-        os.path.join(OUT_DIR, variant, "godotopus_tests"),
+        os.path.join(OUT_DIR, variant, "makovoice_tests"),
         objects + dependency_objects,
     )
     run = test_env.Alias("tests", program, _run)

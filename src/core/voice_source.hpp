@@ -10,7 +10,7 @@
 #include <mutex>
 #include <vector>
 
-namespace godotopus {
+namespace makovoice {
 
 // One remote voice: packets go in from any thread, and audio is decoded on
 // demand by whoever mixes it (the audio thread). Output is always 48 kHz.
@@ -113,4 +113,4 @@ private:
 	std::atomic<bool> speaking{ false };
 };
 
-} // namespace godotopus
+} // namespace makovoice

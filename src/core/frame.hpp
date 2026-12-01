@@ -3,7 +3,7 @@
 // Sample-rate and frame-size rules shared by the encoder, decoder and the
 // receive pipeline. Opus only accepts a fixed set of each.
 
-namespace godotopus {
+namespace makovoice {
 
 // Every stream is decoded at Opus's native rate. The bitstream doesn't
 // depend on the sender's rate, so receivers never need to know it.
@@ -28,4 +28,4 @@ int frame_samples(int p_sample_rate, int p_duration_ms);
 // p_sample_rate: 2.5, 5, 10, 20, 40, 60, 80, 100 or 120 ms.
 bool is_valid_frame_samples(int p_sample_rate, int p_samples);
 
-} // namespace godotopus
+} // namespace makovoice

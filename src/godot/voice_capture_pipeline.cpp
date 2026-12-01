@@ -104,7 +104,7 @@ float VoiceCapturePipeline::get_level() const {
 }
 
 Dictionary VoiceCapturePipeline::get_stats() const {
-	const godotopus::CapturePipeline::Stats &stats = pipeline.get_stats();
+	const makovoice::CapturePipeline::Stats &stats = pipeline.get_stats();
 	Dictionary result;
 	result["frames_encoded"] = static_cast<int64_t>(stats.frames_encoded);
 	result["packets_sent"] = static_cast<int64_t>(stats.packets_sent);

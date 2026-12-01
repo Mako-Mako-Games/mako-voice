@@ -1,6 +1,6 @@
 #include "resampler.hpp"
 
-namespace godotopus {
+namespace makovoice {
 
 Resampler::~Resampler() {
 	release();
@@ -86,4 +86,4 @@ const char *Resampler::error_string(int p_error) {
 	return speex_resampler_strerror(p_error);
 }
 
-} // namespace godotopus
+} // namespace makovoice

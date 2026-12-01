@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag (e.g. v0.1.0). Must match the version in addons/godotopus/plugin.cfg.
+        description: Release tag (e.g. v0.1.0). Must match the version in addons/makovoice/plugin.cfg.
         required: true
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Tag matches plugin.cfg version
         run: |
-          version=$(sed -n 's/^version="\(.*\)"/\1/p' addons/godotopus/plugin.cfg)
+          version=$(sed -n 's/^version="\(.*\)"/\1/p' addons/makovoice/plugin.cfg)
           if [ "v$version" != "${{ inputs.tag }}" ]; then
             echo "::error::Tag ${{ inputs.tag }} does not match plugin.cfg version $version"
             exit 1
@@ -56,18 +56,18 @@ jobs:
             local flavor=$1 zip=$2
             local root="package-$flavor"
             mkdir -p "$root/addons"
-            cp -r addons/godotopus "$root/addons/godotopus"
-            mkdir -p "$root/addons/godotopus/bin"
+            cp -r addons/makovoice "$root/addons/makovoice"
+            mkdir -p "$root/addons/makovoice/bin"
             for dir in artifacts/bin-*-dnn-$flavor/; do
-              cp -r "$dir"/* "$root/addons/godotopus/bin/"
+              cp -r "$dir"/* "$root/addons/makovoice/bin/"
             done
             # Import libraries and debug symbols are build by-products, not runtime files.
-            find "$root/addons/godotopus/bin" \( -name '*.a' -o -name '*.lib' -o -name '*.exp' -o -name '*.pdb' \) -delete
-            ls -la "$root/addons/godotopus/bin"
+            find "$root/addons/makovoice/bin" \( -name '*.a' -o -name '*.lib' -o -name '*.exp' -o -name '*.pdb' \) -delete
+            ls -la "$root/addons/makovoice/bin"
             (cd "$root" && zip -qr "../$zip" addons)
           }
-          assemble yes "godotopus-${{ inputs.tag }}.zip"
-          assemble no "godotopus-${{ inputs.tag }}-no-dnn.zip"
+          assemble yes "makovoice-${{ inputs.tag }}.zip"
+          assemble no "makovoice-${{ inputs.tag }}-no-dnn.zip"
 
       - name: Create draft release
         uses: softprops/action-gh-release@v2
@@ -76,5 +76,5 @@ jobs:
           draft: true
           generate_release_notes: true
           files: |
-            godotopus-${{ inputs.tag }}.zip
-            godotopus-${{ inputs.tag }}-no-dnn.zip
+            makovoice-${{ inputs.tag }}.zip
+            makovoice-${{ inputs.tag }}-no-dnn.zip

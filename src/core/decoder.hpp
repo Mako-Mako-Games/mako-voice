@@ -6,7 +6,7 @@
 
 #include <opus.h>
 
-namespace godotopus {
+namespace makovoice {
 
 // What an Opus packet says about itself. Opus packets are self-describing,
 // so a receiver needs no settings from the sender to decode them.
@@ -87,4 +87,4 @@ private:
 	int last_packet_samples = 0;
 };
 
-} // namespace godotopus
+} // namespace makovoice

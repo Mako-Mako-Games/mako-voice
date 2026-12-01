@@ -12,10 +12,10 @@
 namespace godot {
 
 // Low-level Opus encoder. Most projects should use the voice nodes instead.
-class GodotOpusEncoder : public RefCounted {
-	GDCLASS(GodotOpusEncoder, RefCounted)
+class MakoVoiceEncoder : public RefCounted {
+	GDCLASS(MakoVoiceEncoder, RefCounted)
 
-	godotopus::Encoder encoder;
+	makovoice::Encoder encoder;
 	std::vector<uint8_t> packet;
 	int frame_size = 960; // samples per channel; 20 ms at 48 kHz
 
@@ -59,10 +59,10 @@ public:
 // Low-level Opus decoder. decode() sizes its output from each packet, so it
 // handles any frame duration the sender uses. Concealment methods (PLC, FEC,
 // DRED) produce get_frame_size() samples per channel.
-class GodotOpusDecoder : public RefCounted {
-	GDCLASS(GodotOpusDecoder, RefCounted)
+class MakoVoiceDecoder : public RefCounted {
+	GDCLASS(MakoVoiceDecoder, RefCounted)
 
-	godotopus::Decoder decoder;
+	makovoice::Decoder decoder;
 	std::vector<float> pcm;
 	int frame_size = 960;
 

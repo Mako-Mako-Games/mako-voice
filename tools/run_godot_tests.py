@@ -25,7 +25,7 @@ def main():
 
     if not args.godot:
         parser.error("pass --godot or set GODOT_BIN")
-    for required in ("addons/godotopus/godotopus.gdextension", "addons/gdUnit4/plugin.cfg"):
+    for required in ("addons/makovoice/makovoice.gdextension", "addons/gdUnit4/plugin.cfg"):
         if not os.path.isfile(os.path.join(PROJECT, required)):
             parser.error("tests/godot/%s is missing; run `scons install` and `python tools/fetch_gdunit4.py`" % required)
 

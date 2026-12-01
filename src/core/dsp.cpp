@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace godotopus::dsp {
+namespace makovoice::dsp {
 
 void downmix_to_mono(const float *p_stereo, size_t p_frames, float *p_mono) {
 	for (size_t i = 0; i < p_frames; i++) {
@@ -42,4 +42,4 @@ void FadeIn::apply(float *p_interleaved, size_t p_frames, int p_channels) {
 	}
 }
 
-} // namespace godotopus::dsp
+} // namespace makovoice::dsp

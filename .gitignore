@@ -1,6 +1,6 @@
 # Build outputs (all generated files live under build/)
 build/
-addons/godotopus/bin/
+addons/makovoice/bin/
 .sconsign*.dblite
 __pycache__/
 compile_commands.json
@@ -16,8 +16,8 @@ compile_commands.json
 *.import
 
 # Addon copies installed into the repo's Godot projects by `scons install`
-tests/godot/addons/godotopus/
-demo/addons/godotopus/
+tests/godot/addons/makovoice/
+demo/addons/makovoice/
 
 # IDEs
 .idea/

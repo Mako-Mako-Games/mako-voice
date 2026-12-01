@@ -18,8 +18,8 @@ namespace godot {
 class VoiceStream : public AudioStream {
 	GDCLASS(VoiceStream, AudioStream)
 
-	godotopus::VoiceSource source;
-	godotopus::VoiceSource::Settings settings;
+	makovoice::VoiceSource source;
+	makovoice::VoiceSource::Settings settings;
 
 	void apply_settings();
 
@@ -52,7 +52,7 @@ public:
 	void set_speaking_timeout_ms(int p_ms);
 	int get_speaking_timeout_ms() const;
 
-	godotopus::VoiceSource &get_source() { return source; }
+	makovoice::VoiceSource &get_source() { return source; }
 
 	Ref<AudioStreamPlayback> _instantiate_playback() const override;
 	String _get_stream_name() const override;
@@ -68,7 +68,7 @@ class VoiceStreamPlayback : public AudioStreamPlaybackResampled {
 	friend class VoiceStream;
 
 	Ref<VoiceStream> stream;
-	godotopus::VoiceSource::Cursor cursor = 0;
+	makovoice::VoiceSource::Cursor cursor = 0;
 	bool active = false;
 
 protected:

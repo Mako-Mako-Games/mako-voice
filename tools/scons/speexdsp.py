@@ -9,7 +9,7 @@ SPEEX_ROOT = "third-party/speexdsp"
 # it can't collide with another copy of SpeexDSP linked into the same process.
 SPEEX_DEFINES = [
     "OUTSIDE_SPEEX",
-    "RANDOM_PREFIX=godotopus",
+    "RANDOM_PREFIX=makovoice",
     "FLOATING_POINT",
     "EXPORT=",
 ]

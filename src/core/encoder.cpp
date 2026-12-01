@@ -2,7 +2,7 @@
 
 #include "frame.hpp"
 
-namespace godotopus {
+namespace makovoice {
 
 namespace {
 // DRED duration is configured in 10 ms units.
@@ -140,4 +140,4 @@ int Encoder::reset() {
 	return encoder ? opus_encoder_ctl(encoder, OPUS_RESET_STATE) : OPUS_INVALID_STATE;
 }
 
-} // namespace godotopus
+} // namespace makovoice

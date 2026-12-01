@@ -5,7 +5,7 @@
 // Small per-sample helpers for the capture and playback paths. Godot's audio
 // frames are stereo pairs (Vector2), so they arrive as interleaved L/R floats.
 
-namespace godotopus::dsp {
+namespace makovoice::dsp {
 
 // Averages interleaved stereo frames into mono. p_mono must hold p_frames.
 void downmix_to_mono(const float *p_stereo, size_t p_frames, float *p_mono);
@@ -32,4 +32,4 @@ private:
 	int remaining = 0;
 };
 
-} // namespace godotopus::dsp
+} // namespace makovoice::dsp

@@ -7,7 +7,7 @@ Destinations that don't exist yet (no project.godot) are skipped.
 import os
 import shutil
 
-ADDON_DIR = "addons/godotopus"
+ADDON_DIR = "addons/makovoice"
 PROJECTS = ["tests/godot", "demo"]
 
 
@@ -19,7 +19,7 @@ def _mirror(target, source, env):
         if os.path.isdir(dest):
             shutil.rmtree(dest)
         shutil.copytree(ADDON_DIR, dest)
-        print("godotopus: installed %s -> %s" % (ADDON_DIR, dest))
+        print("makovoice: installed %s -> %s" % (ADDON_DIR, dest))
 
 
 def build(env, library):

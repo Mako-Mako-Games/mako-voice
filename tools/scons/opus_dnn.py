@@ -25,7 +25,7 @@ def pinned_model_hash():
     with open(AUTOGEN, "r") as f:
         match = re.search(r'download_model\.sh\s+"([0-9a-f]+)"', f.read())
     if not match:
-        raise StopError("godotopus: could not find the pinned Opus DNN model hash in " + AUTOGEN)
+        raise StopError("makovoice: could not find the pinned Opus DNN model hash in " + AUTOGEN)
     return match.group(1)
 
 
@@ -44,8 +44,8 @@ def _is_weights_file(name):
 
 
 def _fetch_and_extract(target, source, env):
-    cache = env["GODOTOPUS_DNN_CACHE"]
-    out_root = env["GODOTOPUS_DNN_OUT"]
+    cache = env["MAKOVOICE_DNN_CACHE"]
+    out_root = env["MAKOVOICE_DNN_OUT"]
     stamp = target[0].abspath
     model_hash = pinned_model_hash()
     archive = os.path.join(cache, "opus_data-%s.tar.gz" % model_hash)
@@ -53,15 +53,15 @@ def _fetch_and_extract(target, source, env):
     os.makedirs(cache, exist_ok=True)
     if not os.path.isfile(archive):
         url = URL_TEMPLATE % model_hash
-        print("godotopus: downloading Opus DNN model weights (~130MB) from %s ..." % url)
+        print("makovoice: downloading Opus DNN model weights (~130MB) from %s ..." % url)
         urllib.request.urlretrieve(url, archive)
 
-    print("godotopus: verifying Opus DNN model weights checksum...")
+    print("makovoice: verifying Opus DNN model weights checksum...")
     if _sha256(archive) != model_hash:
         os.remove(archive)
-        raise StopError("godotopus: Opus DNN weights failed checksum verification and were deleted. Try again.")
+        raise StopError("makovoice: Opus DNN weights failed checksum verification and were deleted. Try again.")
 
-    print("godotopus: extracting Opus DNN weights to %s ..." % out_root)
+    print("makovoice: extracting Opus DNN weights to %s ..." % out_root)
     with tarfile.open(archive, "r:gz") as tar:
         members = [m for m in tar.getmembers() if m.isfile() and _is_weights_file(m.name)]
         if hasattr(tarfile, "data_filter"):
@@ -84,8 +84,8 @@ def build_weights(env, gen_dir, data_sources):
     extracted = [os.path.join(out_root, f) for f in data_sources]
 
     dnn_env = env.Clone(
-        GODOTOPUS_DNN_CACHE=os.path.abspath(cache_dir()),
-        GODOTOPUS_DNN_OUT=os.path.abspath(out_root),
+        MAKOVOICE_DNN_CACHE=os.path.abspath(cache_dir()),
+        MAKOVOICE_DNN_OUT=os.path.abspath(out_root),
     )
     # Every target lives under build/gen, so SCons deleting them before the
     # action runs is harmless (it must never list submodule sources here).
@@ -99,4 +99,4 @@ def build_weights(env, gen_dir, data_sources):
 
 def cache_dir():
     """Where the downloaded archive is kept; CI caches this directory."""
-    return os.environ.get("GODOTOPUS_DNN_CACHE", os.path.join("build", "cache", "opus_dnn"))
+    return os.environ.get("MAKOVOICE_DNN_CACHE", os.path.join("build", "cache", "opus_dnn"))

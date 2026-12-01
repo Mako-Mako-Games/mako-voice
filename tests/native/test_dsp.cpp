@@ -4,7 +4,7 @@
 
 #include <vector>
 
-using namespace godotopus;
+using namespace makovoice;
 
 TEST_CASE("downmix averages left and right") {
 	const std::vector<float> stereo = { 1.0f, 0.0f, 0.5f, 0.5f, -1.0f, 1.0f };

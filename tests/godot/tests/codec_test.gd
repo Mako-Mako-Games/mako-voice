@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Tests for the GodotOpusEncoder / GodotOpusDecoder bindings. The codec
+## Tests for the MakoVoiceEncoder / MakoVoiceDecoder bindings. The codec
 ## itself is covered by the native suite (tests/native); these check what
 ## GDScript sees.
 
@@ -17,22 +17,22 @@ func _tone(rate: int, channels: int, seconds: float, hz := 440.0) -> PackedFloat
 	return pcm
 
 
-func _encoder(rate: int, channels: int, ms: int) -> GodotOpusEncoder:
-	var encoder := GodotOpusEncoder.new()
+func _encoder(rate: int, channels: int, ms: int) -> MakoVoiceEncoder:
+	var encoder := MakoVoiceEncoder.new()
 	encoder.initialize(rate, channels, ms)
 	# A steady tone isn't speech; keep Opus from switching to DTX on it.
 	encoder.set_dtx(false)
 	return encoder
 
 
-func _decoder(channels: int, ms: int) -> GodotOpusDecoder:
-	var decoder := GodotOpusDecoder.new()
+func _decoder(channels: int, ms: int) -> MakoVoiceDecoder:
+	var decoder := MakoVoiceDecoder.new()
 	decoder.initialize(DECODE_RATE, channels, ms)
 	return decoder
 
 
 func test_classes_are_registered() -> void:
-	for cls in [&"GodotOpusEncoder", &"GodotOpusDecoder", &"GodotOpusResampler"]:
+	for cls in [&"MakoVoiceEncoder", &"MakoVoiceDecoder", &"MakoVoiceResampler"]:
 		(
 			assert_bool(ClassDB.class_exists(cls))
 			. override_failure_message("%s missing" % cls)
@@ -107,7 +107,7 @@ func test_wrong_input_size_produces_no_packet() -> void:
 
 
 func test_silence_is_dtx() -> void:
-	var encoder := GodotOpusEncoder.new()
+	var encoder := MakoVoiceEncoder.new()
 	encoder.initialize(48000, 1, 20)  # DTX on by default
 	var silence := PackedFloat32Array()
 	silence.resize(960)

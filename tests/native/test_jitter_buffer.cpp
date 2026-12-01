@@ -5,7 +5,7 @@
 #include <initializer_list>
 #include <vector>
 
-using namespace godotopus;
+using namespace makovoice;
 using EventType = JitterBuffer::EventType;
 
 namespace {

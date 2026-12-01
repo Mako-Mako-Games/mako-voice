@@ -1,6 +1,6 @@
-# Godotopus
+# MakoVoice
 
-![Godotopus](godotopus.png)
+![MakoVoice](makovoice.png)
 
 A simple and usable GDExtension addon that provides VOIP for Godot 4 using Opus encoding and decoding.
 
@@ -115,13 +115,13 @@ git clone --recursive git@github.com:Mako-Mako-Games/godotopus.git
 Build from the repository root (requires Python 3 and `pip install scons`):
 
 ```bash
-scons                      # builds into addons/godotopus/bin/
+scons                      # builds into addons/makovoice/bin/
 scons install              # also copies the addon into tests/godot and demo
 ```
 
-Then copy `addons/godotopus/` into your project's `addons/` folder.
+Then copy `addons/makovoice/` into your project's `addons/` folder.
 
-Godotopus requires Godot 4.7 or newer: it's built against the 4.7 API (`api_version` in the
+MakoVoice requires Godot 4.7 or newer: it's built against the 4.7 API (`api_version` in the
 SConstruct), using godot-cpp's version-independent `master` branch.
 
 ### Optional: DNN-based features
@@ -134,7 +134,7 @@ scons dnn=yes
 ```
 
 The ~130MB weights archive is downloaded once into `build/cache/opus_dnn/` (override with the
-`GODOTOPUS_DNN_CACHE` environment variable), verified against the hash pinned by the opus submodule, and
+`MAKOVOICE_DNN_CACHE` environment variable), verified against the hash pinned by the opus submodule, and
 extracted under `build/gen/`. The submodules are never modified.
 
 ### Tests
@@ -161,7 +161,7 @@ There are two suites, and CI runs both for every platform and flavor:
 
 ## About
 
-Godotopus is made by Mako Mako Games.
+MakoVoice is made by Mako Mako Games.
 
 * Berti - Programmer (me)
 * Pockette - UI/UX 
@@ -169,6 +169,6 @@ Godotopus is made by Mako Mako Games.
 
 We're a group of recent college graduates working on our first long-term Godot game!
 If you'd like to follow development, check out our YouTube channel.
-We'll also be releasing a devlog following the development of Godotopus soon!
+We'll also be releasing a devlog following the development of MakoVoice soon!
 
 https://www.youtube.com/@MakoMakoDev

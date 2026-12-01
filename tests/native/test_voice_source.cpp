@@ -13,7 +13,7 @@
 #include <thread>
 #include <vector>
 
-using namespace godotopus;
+using namespace makovoice;
 
 namespace {
 
@@ -462,7 +462,7 @@ TEST_CASE("decode cost fits the audio deadline") {
 		if (c.loss_every > 0 && dred_supported()) {
 			CHECK(stats.frames_dred > 0);
 		}
-#ifndef GODOTOPUS_SANITIZED
+#ifndef MAKOVOICE_SANITIZED
 		// Loose bounds for slow CI machines; the messages carry the numbers.
 		CHECK(load < 0.10);
 		CHECK(worst < 0.010);

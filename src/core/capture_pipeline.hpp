@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace godotopus {
+namespace makovoice {
 
 // The send side of one voice: takes stereo frames from the capture device,
 // downmixes them to the encode channel count, resamples them to the encode
@@ -97,4 +97,4 @@ private:
 	int silent_samples = 0; // per channel since the last sent packet
 };
 
-} // namespace godotopus
+} // namespace makovoice

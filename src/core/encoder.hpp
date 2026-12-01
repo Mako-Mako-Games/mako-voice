@@ -6,7 +6,7 @@
 
 #include <opus.h>
 
-namespace godotopus {
+namespace makovoice {
 
 // Opus marks DTX ("nothing to say") frames by returning 2 bytes or less from
 // opus_encode. Those never need to be transmitted.
@@ -64,4 +64,4 @@ private:
 	int channels = 0;
 };
 
-} // namespace godotopus
+} // namespace makovoice

@@ -9,7 +9,7 @@
 
 #include <string>
 
-using namespace godotopus;
+using namespace makovoice;
 
 namespace {
 

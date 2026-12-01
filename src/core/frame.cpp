@@ -1,6 +1,6 @@
 #include "frame.hpp"
 
-namespace godotopus {
+namespace makovoice {
 
 bool is_valid_sample_rate(int p_sample_rate) {
 	switch (p_sample_rate) {
@@ -46,4 +46,4 @@ bool is_valid_frame_samples(int p_sample_rate, int p_samples) {
 	return false;
 }
 
-} // namespace godotopus
+} // namespace makovoice

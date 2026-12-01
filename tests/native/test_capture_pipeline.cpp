@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <vector>
 
-using namespace godotopus;
+using namespace makovoice;
 
 namespace {
 
