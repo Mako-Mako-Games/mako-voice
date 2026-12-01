@@ -5,7 +5,7 @@
 A simple and usable GDExtension addon that provides VOIP for Godot 4 using Opus encoding and decoding.
 
 > [!WARNING]
-> This is a work in progress. It was originally just an internal addon for our games. Anything might end up changing, and there are likely lots of bugs. If you encounter any issues, or are super smart and have a better idea of what's going on than I do, please make an issue on the [GitHub Issues page](https://github.com/Mako-Mako-Games/godotopus/issues).
+> This is a work in progress. It was originally just an internal addon for our games. Anything might end up changing, and there are likely lots of bugs. If you encounter any issues, or are super smart and have a better idea of what's going on than I do, please make an issue on the [GitHub Issues page](https://github.com/Mako-Mako-Games/mako-voice/issues).
 
 
 ## Features
@@ -103,13 +103,13 @@ Run `scons install` first to copy the built addon into it.
 Clone the repository with submodules:
 
 ```bash
-git clone --recursive https://github.com/Mako-Mako-Games/godotopus.git
+git clone --recursive https://github.com/Mako-Mako-Games/mako-voice.git
 ```
 
 or
 
 ```bash
-git clone --recursive git@github.com:Mako-Mako-Games/godotopus.git
+git clone --recursive git@github.com:Mako-Mako-Games/mako-voice.git
 ```
 
 Build from the repository root (requires Python 3 and `pip install scons`):
